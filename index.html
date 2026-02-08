@@ -1,0 +1,511 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Helvetica; color: #151516; -webkit-text-stroke: #151516; background-color: #ffffff}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Helvetica; color: #151516; -webkit-text-stroke: #151516; background-color: #ffffff; min-height: 17.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">```html</span></p>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="ms"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;title&gt;Cabaran Piramid Makanan Tahun 6&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Load MediaPipe Face Mesh --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"&gt;&lt;/script&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>body {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-family: 'Comic Sans MS', 'Arial', sans-serif;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: #f0f8ff;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>overflow: hidden;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>text-align: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>#game-container {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>position: relative;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>max-width: 800px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin: 0 auto;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>height: 100vh;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>flex-direction: column;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>justify-content: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* Video is hidden, we just need the data */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.input_video { display: none; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* Mirror the canvas so left is left */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.output_canvas {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transform: scaleX(-1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>position: absolute;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>top: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>right: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 150px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>height: 110px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border: 3px solid #333;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>opacity: 0.7;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>h1 { color: #2c3e50; font-size: 24px; margin-bottom: 5px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>#score-board { font-size: 18px; color: #d35400; font-weight: bold; margin-bottom: 20px; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.question-card {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>box-shadow: 0 8px 16px rgba(0,0,0,0.2);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 90%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>max-width: 600px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>z-index: 10;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.food-icon { font-size: 60px; display: block; margin: 10px 0; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.options-container {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>justify-content: space-between;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin-top: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gap: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.option {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>flex: 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 15px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border: 4px solid #ddd;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 15px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-size: 18px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cursor: pointer;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transition: all 0.2s;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.option.selected {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-color: #27ae60;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: #e8f8f5;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transform: scale(1.05);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* Instruction Indicators */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.instruction {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin-top: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-size: 16px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: #555;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: rgba(255,255,255,0.8);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.status-box {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin-top: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-weight: bold;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: #2980b9;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* Overlay for feedback */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>#feedback-overlay {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>position: fixed;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>top: 0; left: 0; width: 100%; height: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: rgba(0,0,0,0.85);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>flex-direction: column;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>justify-content: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>z-index: 100;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-size: 30px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>text-align: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>#loading {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>position: fixed; top: 0; left: 0; width: 100%; height: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: #fff;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: flex; flex-direction: column;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>justify-content: center; align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>z-index: 200;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.loader {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border: 8px solid #f3f3f3; border-top: 8px solid #3498db;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 50%; width: 50px; height: 50px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>animation: spin 2s linear infinite;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.btn-start {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 15px 30px; background: #27ae60; color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border: none; border-radius: 10px; font-size: 20px; cursor: pointer;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin-top: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Loading Screen --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="loading"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h1&gt;Sedang Memuatkan Sistem...&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p&gt;Sila benarkan akses kamera untuk bermain.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="loader"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Hidden Video Element for MediaPipe --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;video class="input_video"&gt;&lt;/video&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Game UI --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="game-container"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;canvas class="output_canvas" width="150" height="110"&gt;&lt;/canvas&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h1&gt;🍎 Cabaran Piramid Makanan 🥦&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="score-board"&gt;Markah: 0 | Tahap: 1&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="question-card" id="question-card" style="display:none;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="food-emoji" class="food-icon"&gt;🥦&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h2 id="food-group"&gt;Sayur-sayuran&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p id="question-text"&gt;Berapakah kuantiti pengambilan harian?&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="options-container"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="option" id="opt-left"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div style="font-size:30px"&gt;⬅️&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span id="text-left"&gt;1 Sajian&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="option" id="opt-right"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div style="font-size:30px"&gt;➡️&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span id="text-right"&gt;≥ 3 Sajian&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="status-box" id="status-text"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Sila tunggu kamera...</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="instruction"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p&gt;&lt;strong&gt;Kawalan Kepala:&lt;/strong&gt;&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Kepala Ke Kiri/Kanan = Pilih Jawapan&lt;br&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Kepala Ke Atas = Sahkan (Confirm)&lt;br&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Kepala Ke Bawah = Langkau (Skip)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn-start" id="btn-start" style="display:none" onclick="startGame()"&gt;Mula Permainan&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Feedback Overlay --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="feedback-overlay"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="feedback-message"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div style="font-size: 100px; margin-top: 20px;" id="feedback-icon"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p style="font-size: 18px; margin-top:20px;"&gt;Sedia untuk soalan seterusnya...&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- Game Data (Piramid Makanan 2020) ---</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const questions = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>group: "Sayur-sayuran",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>emoji: "🥦🥬🥕",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>question: "Berapakah sajian sayur yang disarankan sehari?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>left: "1 Sajian",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>right: "≥ 3 Sajian",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>correct: "right",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>info: "Betul! Makan sekurang-kurangnya 3 sajian sayur setiap hari."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>group: "Buah-buahan",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>emoji: "🍎🍌🍇",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>question: "Berapakah sajian buah yang perlu diambil?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>left: "2 Sajian",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>right: "5 Sajian",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>correct: "left",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>info: "Tepat! 2 sajian buah sehari sudah mencukupi."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>group: "Nasi, Bijirin &amp; Ubi",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>emoji: "🍚🍞🍠",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>question: "Sumber karbohidrat utama. Berapa sajian sehari?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>left: "3 - 5 Sajian",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>right: "8 - 10 Sajian",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>correct: "left",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>info: "Betul! Ambil 3 hingga 5 sajian mengikut tahap aktif anda."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>group: "Ikan (Protein)",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>emoji: "🐟",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>question: "Berapa kerap kita perlu makan ikan?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>left: "1 sajian sehari",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>right: "Jarang-jarang",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>correct: "left",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>info: "Bagus! Ikan adalah sumber protein yang baik. 1 sajian sehari."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>group: "Gula, Garam &amp; Minyak",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>emoji: "🍭🍟🧂",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>question: "Kumpulan ini berada di puncak piramid.",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>left: "Makan Banyak",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>right: "Makan Sedikit",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>correct: "right",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>info: "Benar! Ambil dalam kuantiti yang sedikit sahaja."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>group: "Air Kosong",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>emoji: "💧🥤",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>question: "Berapa gelas air kosong sehari?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>left: "6 - 8 Gelas",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>right: "1 - 2 Gelas",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>correct: "left",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>info: "Syabas! Kekal hidrasi dengan 6 hingga 8 gelas air kosong."</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- Game State ---</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let currentQIndex = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let score = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let currentSelection = null; // 'left' or 'right'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let isGameActive = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let isProcessing = false; // Prevent double trigger</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- Audio Context (Simple Beeps) ---</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const audioCtx = new (window.AudioContext || window.webkitAudioContext)();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function playSound(type) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (audioCtx.state === 'suspended') audioCtx.resume();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const osc = audioCtx.createOscillator();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const gain = audioCtx.createGain();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>osc.connect(gain);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gain.connect(audioCtx.destination);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (type === 'select') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>osc.type = 'sine'; osc.frequency.value = 400;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>gain.gain.setValueAtTime(0.1, audioCtx.currentTime);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>osc.start(); osc.stop(audioCtx.currentTime + 0.1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else if (type === 'correct') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>osc.type = 'triangle'; osc.frequency.value = 600;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>osc.start(); osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>gain.gain.setValueAtTime(0.2, audioCtx.currentTime);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>osc.stop(audioCtx.currentTime + 0.3);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else if (type === 'wrong') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>osc.type = 'sawtooth'; osc.frequency.value = 200;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>osc.start(); osc.frequency.linearRampToValueAtTime(100, audioCtx.currentTime + 0.2);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>gain.gain.setValueAtTime(0.2, audioCtx.currentTime);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>osc.stop(audioCtx.currentTime + 0.3);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- UI Functions ---</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function startGame() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('btn-start').style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('question-card').style.display = 'block';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>isGameActive = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>score = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>currentQIndex = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>loadQuestion();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function loadQuestion() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (currentQIndex &gt;= questions.length) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>endGame();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const q = questions[currentQIndex];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('food-group').innerText = q.group;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('food-emoji').innerText = q.emoji;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('question-text').innerText = q.question;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('text-left').innerText = q.left;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('text-right').innerText = q.right;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('score-board').innerText = `Markah: ${score} | Tahap: ${currentQIndex + 1}`;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>resetSelection();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function resetSelection() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>currentSelection = null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('opt-left').classList.remove('selected');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('opt-right').classList.remove('selected');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('status-text').innerText = "Condongkan kepala untuk memilih...";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('status-text').style.color = "#2980b9";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function selectOption(side) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (currentSelection !== side) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>playSound('select');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>currentSelection = side;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('opt-left').classList.remove('selected');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('opt-right').classList.remove('selected');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById(`opt-${side}`).classList.add('selected');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('status-text').innerText = "Angkat kepala (UP) untuk SAHKAN.";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('status-text').style.color = "#e67e22";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function confirmAnswer() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (isProcessing || !currentSelection) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>isProcessing = true;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const q = questions[currentQIndex];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const isCorrect = currentSelection === q.correct;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const feedback = document.getElementById('feedback-overlay');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const msg = document.getElementById('feedback-message');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const icon = document.getElementById('feedback-icon');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>feedback.style.display = 'flex';</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (isCorrect) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>playSound('correct');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>score += 10;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>msg.innerText = "TAHNIAH! Jawapan Betul.";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>icon.innerText = "🌟";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>msg.style.color = "#2ecc71";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>playSound('wrong');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>msg.innerText = "Kurang Tepat. " + q.info;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>icon.innerText = "🤔";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>msg.style.color = "#e74c3c";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>feedback.style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>currentQIndex++;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>isProcessing = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>loadQuestion();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}, 3000);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function skipQuestion() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (isProcessing) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>isProcessing = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>playSound('select');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const feedback = document.getElementById('feedback-overlay');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>feedback.style.display = 'flex';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('feedback-message').innerText = "Soalan Dilangkau...";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('feedback-icon').innerText = "⏭️";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>feedback.style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>currentQIndex++;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>isProcessing = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>loadQuestion();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}, 1500);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function endGame() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>isGameActive = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('question-card').style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('status-text').innerText = `Tamat! Markah Akhir: ${score}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('btn-start').style.display = 'inline-block';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('btn-start').innerText = "Main Semula";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- MediaPipe Setup ---</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const videoElement = document.getElementsByClassName('input_video')[0];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const canvasElement = document.getElementsByClassName('output_canvas')[0];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const canvasCtx = canvasElement.getContext('2d');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function onResults(results) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Hide loading screen once we get first result</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('loading').style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!isGameActive &amp;&amp; document.getElementById('btn-start').style.display === 'none') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('btn-start').style.display = 'inline-block';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>canvasCtx.save();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>canvasCtx.clearRect(0, 0, canvasElement.width, canvasElement.height);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>canvasCtx.drawImage(results.image, 0, 0, canvasElement.width, canvasElement.height);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (results.multiFaceLandmarks &amp;&amp; results.multiFaceLandmarks.length &gt; 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const landmarks = results.multiFaceLandmarks[0];</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Draw simple landmarks for feedback</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>drawConnectors(canvasCtx, landmarks, FACEMESH_TESSELATION, {color: '#C0C0C070', lineWidth: 1});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// --- Calculate Head Pose (Simplified Geometry) ---</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Nose Tip: 1</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Left Ear: 234, Right Ear: 454</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Top Head: 10, Chin: 152</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const nose = landmarks[1];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const leftEar = landmarks[234];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const rightEar = landmarks[454];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const topHead = landmarks[10];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const chin = landmarks[152];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// 1. Roll (Tilt Left/Right) - compare Ear Y positions</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Positive diff = Right Tilt, Negative diff = Left Tilt</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const earDiffY = leftEar.y - rightEar.y;<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// 2. Pitch (Up/Down) - compare Nose Y relative to Ear Center Y</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const earCenterY = (leftEar.y + rightEar.y) / 2;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const pitchDiff = nose.y - earCenterY;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Pitch logic: If nose is significantly higher than ear center -&gt; UP. Lower -&gt; DOWN.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Thresholds (Sensitivity)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const TILT_THRESHOLD = 0.05;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const PITCH_UP_THRESHOLD = -0.15; // Negative is UP in CV coordinates (top is 0)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const PITCH_DOWN_THRESHOLD = 0.10; // Positive is DOWN</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>if (isGameActive &amp;&amp; !isProcessing) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>// Logic Control</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>if (earDiffY &gt; TILT_THRESHOLD) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>selectOption('right');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>} else if (earDiffY &lt; -TILT_THRESHOLD) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>selectOption('left');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>if (pitchDiff &lt; PITCH_UP_THRESHOLD) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>// Head UP -&gt; Confirm</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>if (currentSelection) confirmAnswer();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>} else if (pitchDiff &gt; PITCH_DOWN_THRESHOLD) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>// Head DOWN -&gt; Skip</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>skipQuestion();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>canvasCtx.restore();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const faceMesh = new FaceMesh({locateFile: (file) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>return `https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${file}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>faceMesh.setOptions({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>maxNumFaces: 1,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>refineLandmarks: true,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>minDetectionConfidence: 0.5,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>minTrackingConfidence: 0.5</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>faceMesh.onResults(onResults);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const camera = new Camera(videoElement, {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>onFrame: async () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>await faceMesh.send({image: videoElement});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 640,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>height: 480</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>camera.start();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- Fallback Keyboard Controls ---</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.addEventListener('keydown', (e) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!isGameActive) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (e.key === 'ArrowLeft') selectOption('left');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (e.key === 'ArrowRight') selectOption('right');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (e.key === 'ArrowUp') confirmAnswer();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (e.key === 'ArrowDown') skipQuestion();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+<p class="p1"><span class="s1">```</span></p>
+</body>
+</html>
